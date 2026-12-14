@@ -1,0 +1,7 @@
+numpy
+scipy
+opencv-python
+scikit-image
+matplotlib
+jupyter
+manifold3d<4

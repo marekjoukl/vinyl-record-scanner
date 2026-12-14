@@ -1,0 +1,13 @@
+data/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz

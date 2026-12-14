@@ -1,0 +1,56 @@
+{
+ "scan": "2026-12-07_210252_caseB-scratched-after",
+ "camera": {
+  "exposure_us": 90000,
+  "gain": 1.0,
+  "colour_gains": [
+   1.42,
+   3.15
+  ],
+  "lens_position": 6.25,
+  "stops": 72,
+  "extra": 20,
+  "steps_per_turn": 3200,
+  "driver": "A4988",
+  "motor_steps": 200,
+  "microsteps": 16,
+  "step_delay_s": 0.001,
+  "settle_s": 0.5,
+  "rig_scan_py_sha256": "bfc9f1c0d843dcae",
+  "like": "2026-12-07_205018_caseB-clean-before"
+ },
+ "photos": 93,
+ "motor_turn_deg": 460.01,
+ "real_turn_deg": 435.44,
+ "real_step_deg": {
+  "median": 4.687,
+  "min": 3.901,
+  "max": 5.591
+ },
+ "fit_residual_px": {
+  "median": 0.72,
+  "p90": 2.334
+ },
+ "record_wobble_height_pct": {
+  "min": -0.13,
+  "max": 0.17
+ },
+ "lens_centre_px": [
+  2231.7,
+  1355.9
+ ],
+ "lens_k1_k2": [
+  0.0731,
+  -0.0526
+ ],
+ "um_per_plane_unit": 40.85,
+ "merge": {
+  "um_per_px": 35.0,
+  "radius_mm": [
+   29.5,
+   87.5
+  ],
+  "covered_pct": 64.1
+ },
+ "case": "B"
+}

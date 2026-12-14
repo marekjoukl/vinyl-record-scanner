@@ -1,0 +1,22 @@
+{
+ "before": "2026-12-07_205018_caseB-clean-before",
+ "after": "2026-12-07_210252_caseB-scratched-after",
+ "case": "B",
+ "turn_deg": 23.319084373497105,
+ "cap_matches": 119,
+ "radius_after_vs_before": [
+  0.8695129332258618,
+  0.04895502876837949
+ ],
+ "turn_groove_band_deg": 23.26264177035796,
+ "groove_band_peak": 0.027251304149627686,
+ "radial_offset_um": {
+  "inner": 0.0,
+  "outer": 0.0
+ },
+ "radial_scale": 1.0,
+ "groove_band_mm": [
+  58.15,
+  88.33
+ ]
+}
