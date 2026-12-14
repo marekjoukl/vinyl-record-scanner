@@ -1,0 +1,23 @@
+% Scratch direction: a scratch across the light shows, a scratch along it does not.
+% Top view, not to scale. Needs \usepackage{tikz} and
+% \usetikzlibrary{arrows.meta} in the preamble.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    ray/.style={orange,thick,-{Stealth[length=2mm]}},
+    lab/.style={font=\footnotesize,align=center}]
+  % part of the record, seen from above
+  \fill[black] (0,0) rectangle (7,3.2);
+  \node[lab,below] at (3.5,0) {part of the record (top view)};
+  % lamp and light direction
+  \fill[orange!70] (-2.4,1.6) circle (0.25);
+  \node[lab,below] at (-2.4,1.35) {lamp};
+  \draw[ray] (-1.9,2.3) -- (-0.2,2.3);
+  \draw[ray] (-1.9,1.6) -- (-0.2,1.6);
+  \draw[ray] (-1.9,0.9) -- (-0.2,0.9);
+  \node[lab,above] at (-1.05,2.4) {light direction};
+  % scratch across the light: visible
+  \draw[white,line width=1.2pt] (2.3,0.6) -- (2.3,2.6);
+  \node[lab,above] at (2.3,3.2) {across the light:\\visible};
+  % scratch along the light: hard to see
+  \draw[gray!60!black,line width=1.2pt] (4.2,1.6) -- (6.4,1.6);
+  \node[lab,above] at (5.3,3.2) {along the light:\\hard to see};
+\end{tikzpicture}

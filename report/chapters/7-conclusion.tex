@@ -1,0 +1,8 @@
+\chapter{Conclusion}
+\label{ch:conclusion}
+
+This project asked which lighting setup makes the scratches on a used vinyl record easiest for an algorithm to detect, as a first step towards grading used records automatically and in a standard way. To answer it, we built an open, 3D-printed rig that turns the record under a fixed camera and lamp, developed a method that merges the photos of one turn into one picture of the record, and compared two lighting cases on one record before and after scratching it on purpose.
+
+Turning the record makes one lamp enough: scratches across the grooves were found at nearly all tested angles. Both cases found about the same real scratches, but case B, with grazing light, had far fewer false detections. In our opinion case B is therefore the better setup, although the test used one record, and most false detections of case A came from our merge rather than from the light. Scratches that run along the grooves were not found in either case, because the detector removes them together with the grooves.
+
+The next steps are set out in the thesis plan in Section~\ref{sec:disc-thesis}: an improved rig with an encoder on the motor, scans of used records with case B, and a grading model whose grades are compared with those of human graders. A model that grades from such scans gives the same grade every time, which is the first step towards a standard grade for used records.

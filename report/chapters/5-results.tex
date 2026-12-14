@@ -1,0 +1,59 @@
+\chapter{Results}
+\label{ch:results}
+
+% \begin{itemize}
+%   \item One table per hypothesis (H1--H4) with example images.
+%   \item How often our two sets of marks agree.
+%   \item \todo{no data yet}
+% \end{itemize}
+
+Case A found 24 new detections and case B 10 (Table~\ref{tab:exp-counts}). Figure~\ref{fig:exp-new} shows where they lie on the record, next to the detections on the clean record.
+
+\begin{table}[h]
+  \centering
+  \caption{Detections in the clean and the scratched merge, and the difference. Lengths are in the clean merge's
+  millimetres.}
+  \label{tab:exp-counts}
+  \begin{tabular}{@{}lrrrrrr@{}}
+    \toprule
+    Case & Clean & Scratched & Old & New & New $\geq$ 5~mm & Gone $\geq$ 5~mm \\
+    \midrule
+    A & 27 & 24 & 0 & 24 & 18 & 11 \\
+    B & 13 & 17 & 7 & 10 & 10 & 5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\linewidth]{figures/exp-clean-a.jpg}\hspace{2mm}%
+  \includegraphics[width=0.42\linewidth]{figures/exp-new-a.jpg}\\[2mm]
+  \includegraphics[width=0.42\linewidth]{figures/exp-clean-b.jpg}\hspace{2mm}%
+  \includegraphics[width=0.42\linewidth]{figures/exp-new-b.jpg}
+  \caption{The detector on both merges of each case. Top: case A. Bottom: case B. Left: the clean record with all
+  its detections in blue. Right: the scratched record, turned onto the clean one, with the new detections in red,
+  numbered from the longest, and the old ones in yellow.}
+  \label{fig:exp-new}
+\end{figure}
+
+Table~\ref{tab:res-quarters} compares the new detections with the scratches that were made in each quarter of the record (Figure~\ref{fig:scratch-map}).
+
+\begin{table}[h]
+  \centering
+  \caption{Scratches made in each quarter, and how many of them each case found.}
+  \label{tab:res-quarters}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    Quarter & Made & Found, case A & Found, case B \\
+    \midrule
+    Q1: across the grooves & 4 & $\geq$ 3 & 2 \\
+    Q2: along the grooves & 8 & 0 & 0 \\
+    Q3: at different angles & 6 & 5 & 6 \\
+    Q4: random shapes & 10 & 1 & 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+In case B, nine of the ten new detections lie on scratches that can be seen in the merge, and one (number~8) does not. The gone column shows how many detections come and go by chance: 11 long ones in case A and 5 in case B.
+
+Case A found more scratches in total, but its count is too high. Many of its detections in the top left of Figure~\ref{fig:exp-new} are seams of the merge (Section~\ref{sec:exp-merge}), not scratches. A seam lies at a different place on the record in the clean and the scratched scan, so subtracting the clean detections does not remove it. In Q1, case A found the three strongest scratches, two of them the same that case B found. Its other detections there lie near the seams of the merge, so the lightest Q1 scratch cannot be counted with certainty.

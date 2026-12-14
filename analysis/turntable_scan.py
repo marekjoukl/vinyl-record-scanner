@@ -52,7 +52,8 @@ def pull(name, dest=DATA):
     the copy already on the laptop is used."""
     out = Path(dest) / name
     out.mkdir(parents=True, exist_ok=True)
-    done = subprocess.run(["rsync", "-a", "--timeout=20", f"{PI}:{PI_SCANS}/{name}/", f"{out}/"]).returncode == 0
+    done = subprocess.run(["rsync", "-a", "--timeout=20", "-e", "ssh -o BatchMode=yes -o ConnectTimeout=10",
+                           f"{PI}:{PI_SCANS}/{name}/", f"{out}/"]).returncode == 0
     if not done:
         if not (out / "steps.csv").exists():
             raise RuntimeError(f"could not copy {name} from the Pi, and there is no copy in {out}")

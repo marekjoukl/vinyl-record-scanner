@@ -1,0 +1,40 @@
+% Case B: scratch in a shadow under grazing light.
+% Side view, not to scale. Needs \usepackage{tikz} and
+% \usetikzlibrary{arrows.meta,patterns} in the preamble.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    ray/.style={orange,thick,-{Stealth[length=2mm]}},
+    up/.style={orange!70,dashed,-{Stealth[length=1.6mm]}},
+    miss/.style={orange,thin,-{Stealth[length=1.6mm]}},
+    lab/.style={font=\footnotesize,align=center}]
+  % record with the lit surface on top
+  \fill[black] (0,-0.5) rectangle (9,0);
+  \node[lab,left] at (0,-0.25) {record\\(side view)};
+  \draw[orange,line width=1.5pt] (0,0) -- (5.0,0);
+  \draw[orange,line width=1.5pt] (5.8,0) -- (9,0);
+  % scratch in a shadow
+  \fill[gray!40] (5.0,0) -- (5.4,-0.4) -- (5.8,0) -- cycle;
+  \fill[pattern=north east lines] (5.0,0) -- (5.4,-0.4) -- (5.8,0) -- cycle;
+  % lamp, low at the side
+  \fill[orange!70] (-0.6,0.7) circle (0.25);
+  \node[lab,above] at (-0.6,0.95) {lamp};
+  % grazing rays
+  \draw[ray] (-0.35,0.62) -- (2.5,0.05);
+  \draw[ray] (-0.35,0.68) -- (4.95,0.05);
+  \draw[ray] (-0.35,0.74) -- (8.6,0.05);
+  % mirror reflection: continues low, away from the camera
+  \draw[miss] (8.6,0.05) -- (10.2,0.35);
+  \node[lab,right] at (10.2,0.35) {mirror reflection:\\away from\\the camera};
+  % scattered light from the lit surface goes up into the camera
+  \draw[up] (1.5,0.05) -- (3.85,2.65);
+  \draw[up] (3.0,0.05) -- (4.0,2.65);
+  \draw[up] (6.5,0.05) -- (4.25,2.65);
+  \draw[up] (8.0,0.05) -- (4.4,2.65);
+  \node[lab,left] at (2.6,1.5) {scattered light};
+  % camera above
+  \fill[gray!70] (3.7,2.9) rectangle (4.5,3.4);
+  \fill[gray!70] (3.95,2.7) rectangle (4.25,2.9);
+  \node[lab,above] at (4.1,3.4) {camera};
+  % labels under the record
+  \node[lab,below] at (2.5,-0.55) {surface lit:\\record looks bright};
+  \node[lab,below] at (5.4,-0.55) {scratch in a shadow:\\dark line};
+\end{tikzpicture}

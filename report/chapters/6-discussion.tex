@@ -1,0 +1,56 @@
+\chapter{Discussion}
+\label{ch:discussion}
+
+% \begin{itemize}
+%   \item Which setup we recommend for collecting training data.
+%   \item Limits: visual only; scratches only; one light height; few records;
+%         our own marking as reference.
+%   \item Thesis: grading model, grader agreement.
+% \end{itemize}
+
+\section{Which case to use}
+\label{sec:disc-case}
+
+The research question asked which lighting setup makes the scratches on a used record easiest for an algorithm to detect. For grading, this means two things: the real scratches must be found, and nothing else may be taken for a scratch, because every false detection would lower the grade of a record that is in fact in good condition.
+
+Both cases found about the same real scratches (Table~\ref{tab:res-quarters}): at least three against two in Q1, five against six in Q3, and one against none in Q4. The difference is in the false detections. On the clean record the detector found 27 lines in case A and 13 in case B (Table~\ref{tab:exp-counts}), and none of them is a scratch.
+
+These false detections matter more than the subtraction suggests. A used record that has to be graded has no clean scan to subtract. In real use the detector runs on one merge only, and every detection on a clean record is a false alarm. Subtracting the clean scan was only our way of testing the detector. In our opinion case B is therefore the better choice for collecting images of used records, but the recommendation comes with a caution.
+
+It rests on one record and a few dozen scratches, and the two cases found almost the same real scratches. Case B is ahead mainly because it had fewer false detections, and most false detections of case A are seams of our merge (Section~\ref{sec:exp-merge}), not marks on the record. In the merges, the scratches of case A also stand out more clearly than those of case B (Figure~\ref{fig:exp-merges}). With a merge without seams, case A could equal or beat case B, so it is worth a second test before the choice is final.
+
+\section{What the quarters show}
+\label{sec:disc-quarters}
+
+Chapter~\ref{ch:capture-environment} found that one photo shows only the scratches that run across the light. In Q3 the six scratches turn from parallel to perpendicular to the light, and case B found all six, case A five. Because the record turns, every scratch is seen under many directions of the light, so turning the record also solves the problem of the direction.
+
+No scratch of Q2 was found. This is a limit of the detector, not of the light: the detector removes everything that runs along the grooves (Section~\ref{sec:exp-detect}). In the difference between the clean and the scratched case B merge, one Q2 scratch near the label can be seen clearly, so a detector made for this direction could find some of them.
+
+Only one of the ten random marks of Q4 was found. The detector compares every pixel with straight lines 2.8 and 5.5~mm long and needs a response at both lengths. Most Q4 marks are shorter than this or curved, which is the likely reason, although we did not test it.
+
+\section{Limits}
+\label{sec:disc-limits}
+
+\begin{itemize}
+  \item One record was used, scratched by hand, and each case was scanned once before and once after scratching.
+  \item The reference is our own knowledge of where we scratched the record, checked by eye.
+  \item Two settings of the detector were chosen while looking at the same merges (Section~\ref{sec:exp-detect}).
+  \item The case A lamp was moved between the clean and the scratched scan and put back by hand. Its reflection lay within 0.8~mm of its earlier position, but its tilt was 2.6° off, so the light was not exactly the same in the two case A scans.
+  \item The camera has a wide-angle lens and sees about half of the record from 9~cm. This keeps a scan simple, but the record is only 0.19~mm per pixel for the detector, the lens bends the picture near its edges, and the millimetre scale of a merge can be off by up to 15\%. The outer edge of the record is also darker in case B, which can come from the edge of the lens's view, from the lamp's light getting weaker with distance, or from both.
+  \item The photos show the surface only. They do not show how deep a scratch is, which decides how much it affects the sound (Section~\ref{sec:what-to-capture}).
+\end{itemize}
+
+\section{Thesis plan}
+\label{sec:disc-thesis}
+
+The long-term goal is to grade used records automatically. A model gives the same grade every time for the same record, so automating the grading also standardises it, which grading by a person on the Goldmine scale does not (Chapter~\ref{ch:introduction}). The thesis can build on this project in five steps:
+
+\begin{enumerate}
+  \item \textbf{Improve the rig.} A stepper motor with an encoder would measure the real angle of every stop, so a scan would need no extra stops and the calibration would not depend on the cap alone. The photos would still be needed to calibrate the lens and the camera's tilt. A merge for case A without seams, and a detector for scratches along the grooves, would complete the method.
+  \item \textbf{Collect images.} Scan a set of used records with case B, and with case A if the new merge makes it competitive.
+  \item \textbf{Collect grades.} Have several graders grade the same records on the Goldmine scale. This gives labels for training, and shows how much the graders disagree.
+  \item \textbf{Train a model} that grades a record from its merged picture or from its detected scratches.
+  \item \textbf{Compare the model with the graders.} The model is useful if it agrees with the graders at least as well as they agree with each other, while giving the same grade every time.
+\end{enumerate}
+
+The Goldmine grade also depends on things a camera does not see, such as how the record sounds, so such a model can only grade the visible part of the condition.

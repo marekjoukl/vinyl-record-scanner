@@ -1,0 +1,24 @@
+% The steps of the experiment, from the scans to the count of new scratches.
+% Needs \usepackage{tikz} and \usetikzlibrary{arrows.meta}.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    box/.style={draw, rounded corners=2pt, minimum width=2.45cm, minimum height=1.05cm,
+                align=center, font=\footnotesize},
+    arr/.style={-{Stealth[length=2mm]}, thick}]
+  % top row: the two cases, clean and scratched
+  \node[box] (a0) at (0,1.6)  {Case A, clean\\81 photos};
+  \node[box] (b0) at (0,0)    {Case B, clean\\93 photos};
+  \node[box] (a1) at (0,-1.6) {Case A, scratched\\93 photos};
+  \node[box] (b1) at (0,-3.2) {Case B, scratched\\93 photos};
+  % merge
+  \node[box] (m)  at (3.6,-0.8) {Calibrate\\and merge\\(each scan)};
+  % align
+  \node[box] (al) at (7.0,-0.8) {Align scratched\\onto clean\\(cap marks)};
+  % detect
+  \node[box] (d)  at (10.4,-0.8) {Detect lines\\(all four,\\same settings)};
+  % subtract
+  \node[box] (s)  at (13.8,-0.8) {Scratched minus\\clean: new\\scratches};
+  \foreach \n in {a0,b0,a1,b1} \draw[arr] (\n.east) -- (m.west);
+  \draw[arr] (m) -- (al);
+  \draw[arr] (al) -- (d);
+  \draw[arr] (d) -- (s);
+\end{tikzpicture}

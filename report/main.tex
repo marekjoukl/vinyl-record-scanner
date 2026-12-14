@@ -1,0 +1,65 @@
+ \documentclass[11pt,a4paper]{report}
+\usepackage[margin=25mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\usepackage[english]{babel}
+\usepackage[autostyle]{csquotes}
+\usepackage{todonotes}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup[table]{position=top, skip=6pt}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,patterns}
+
+\begin{document}
+
+\newcommand{\uv}[1]{``#1''}
+\newcommand{\discogsguide}{\footnote{\raggedright Discogs, \emph{How To Grade Items},
+  \url{https://support.discogs.com/hc/en-us/articles/360001566193-How-To-Grade-Items},
+  accessed 14 December 2026.}}
+
+\begin{titlepage}
+  \centering
+  \vspace*{40mm}
+  {\LARGE\bfseries Towards Automated Condition Grading of Used Vinyl Records\par}
+  \vspace{10mm}
+  {\large Research Project (KIREPRO1PE), Autumn 2026\par}
+  \vspace{20mm}
+  Marek Joukl, \texttt{jouk@itu.dk}\par
+  Rafael Rohal, \texttt{rafro@itu.dk}\par
+  \vspace{10mm}
+  Supervisor: Jonas Haugaard Jensen\par
+  \vspace{1em}
+  \url{https://github.com/marekjoukl/vinyl-record-scanner}
+  \vfill
+  IT University of Copenhagen\par
+  \today
+\end{titlepage}
+
+\begin{abstract}
+Used vinyl records are graded by eye, which makes the grade subjective: two graders can give the same record different grades. Grading by a machine learning model from photos would give the same grade every time, and so standardise it. This project prepares the data for such a model. It asks which lighting setup makes the scratches on a used record easiest for an algorithm to detect. We built an open, 3D-printed rig that turns the record under a fixed camera and lamp, and developed a method that merges the photos of one turn into one picture of the record. Two lighting cases were compared on one record, before and after scratching it on purpose: scratches lit near the lamp's reflection, and scratches in shadow under grazing light. The same scratch detector ran on all four pictures. Both cases found about the same scratches across the grooves, at nearly all tested angles, but grazing light gave far fewer false detections, so we recommend it with caution. Scratches along the grooves and almost all random-shaped marks were not found. A plan for a thesis that trains and tests a grading model completes the report.
+\end{abstract}
+
+\tableofcontents
+
+\input{chapters/1-introduction}
+\input{chapters/2-capture-methods}
+\input{chapters/3-capture-environment}
+\input{chapters/4-algorithm}
+\input{chapters/5-results}
+\input{chapters/6-discussion}
+\input{chapters/7-conclusion}
+\input{chapters/8-gen-AI}
+
+\ifdefined\printbibliography
+  \printbibliography[heading=bibintoc]
+\else
+  \clearpage
+  \phantomsection
+  \addcontentsline{toc}{chapter}{Bibliography}
+  \bibliographystyle{ieeetr}
+  \bibliography{./references}
+\fi
+
+\end{document}

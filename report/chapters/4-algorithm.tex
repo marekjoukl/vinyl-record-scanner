@@ -1,0 +1,154 @@
+\chapter{The Experiment}
+\label{ch:algorithm}
+
+% \begin{itemize}
+    % \item the capture environment + the scratches have been described
+    % \item next we write about how we actually ran the experiment
+    % \item first we ran scans with the same record before it was scratched -- Case A and B (2 scans)
+    % \item then we ran scans with the same scratched record (2 scans)
+    % \item then we merged the scans into 4 full-record images (Case A clean, Case B clean, Case A scratched, Case B scratched) -- explain how we did it (and how the numbers helped with merging)
+    % \item and next we ran a filter for detecting scratches on all 4 cases, clean and scratched
+    % \item and looked at the change in the number of scratches found
+    % \item (add some nice images from throughout the process + the results)
+
+  % \item Detector: unroll the record so grooves are straight; subtract what
+  %       follows the groove; skip reflections; score thin bright lines against
+  %       local noise; keep long thin marks.
+  % \item Method sources still to get and read: Steger 1998, Frangi et al. 1998
+  %       (line detection), Canny 1986 (two thresholds).
+  % \item Reference: both of us mark scratches before seeing any rig photo.
+  % \item Score per setup: marked scratches found, and false marks.
+  % \item Settings set once on an unscored record, then frozen.
+  % \item Graders' grades are kept as training labels for the thesis.
+% \end{itemize}
+
+
+The pilot tests in Chapter~\ref{ch:capture-environment} showed two ways to make a scratch visible: near the lamp's reflection (case A) and in grazing light (case B). The experiment in this chapter compares the two cases on one record, to answer the research question: which of them makes the scratches easiest for an algorithm to detect. The record was scanned in both cases while it was clean, then scratched on purpose (Figure~\ref{fig:scratch-map}), and scanned again in both cases with the same settings. Each scan was merged into one picture of the record, the same scratch detector was run on all four pictures, and the detections of the clean record were subtracted from those of the scratched record. What is left are the scratches that each case found. Figure~\ref{fig:exp-pipeline} shows the steps, and the sections below follow them.
+
+\begin{figure}[h]
+  \centering
+  \resizebox{\linewidth}{!}{\input{figures/exp-pipeline}}
+  \caption{The steps of the experiment. Every scan is merged on its own. The two scratched merges are then turned onto the clean ones, so that a scratch has the same position in both.}
+  \label{fig:exp-pipeline}
+\end{figure}
+
+\section{The scans}
+\label{sec:exp-scans}
+
+The four scans were taken one after another with the rig from Chapter~\ref{ch:capture-environment}. The camera was 9~cm above the record and saw the cap and about half of the record (Figure~\ref{fig:exp-photos}). The record turned in stops of 5° (44 motor steps). At each stop the motor waited 0.5~s for the record to settle, and the camera took one photo. All camera settings were fixed for a whole scan (Table~\ref{tab:exp-settings}). The focus was set by hand from a series of test photos at different lens positions, because the autofocus did not find the sharpest position at this short distance. The exposure was set on one test photo, so that the part of the record that shows the scratches was bright but almost nothing was pure white. The automatic exposure would have been set by the bright cap instead.
+
+\begin{table}[h]
+  \centering
+  \caption{Camera and motor settings. The scratched scans repeated the settings of the clean scan of the same case.}
+  \label{tab:exp-settings}
+  \begin{tabular}{@{}lll@{}}
+    \toprule
+    Setting & Case A & Case B \\
+    \midrule
+    Exposure time & 45~ms & 90~ms \\
+    Gain & 1.0 & 1.0 \\
+    Lens position (focus) & 6.25 & 6.25 \\
+    Colour gains (red, blue) & 1.42, 3.15 & 1.42, 3.15 \\
+    Photo size & \multicolumn{2}{l}{4608 × 2592 pixels} \\
+    Stops & \multicolumn{2}{l}{72 of 5° for one turn, plus 8 or 20 extra (Table~\ref{tab:exp-scans})} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.49\linewidth]{figures/exp-photo-a.jpg}\hfill
+  \includegraphics[width=0.49\linewidth]{figures/exp-photo-b.jpg}
+  \caption{The first photo of the clean scans. Left: case A, the LED bar's reflection as a bright stripe from the rim to the label. Right: case B, grazing light from the side, which makes the grooves facing the light look bright. The green cap with its numbered marks covers the label.}
+  \label{fig:exp-photos}
+\end{figure}
+
+\subsection*{Motor accuracy}
+
+The motor was meant to turn the record exactly 5° per stop, but the record turned between 3.7° and 5.8° per stop, and a full turn of 72 stops was never a full turn of the record (Table~\ref{tab:exp-scans}). A separate test with 12 stops of 30° showed that the record and the platter stayed within 0.2° of each other after every full turn, so the error is in how the motor follows its step pulses, not in the record sliding on the platter. Two changes followed from this. Every scan took extra stops past one turn, so that the whole record was photographed at least once, and the angle of every photo was measured from the photos themselves instead of being taken from the motor (Section~\ref{sec:exp-merge}). The clean case A scan was the first of the four and took 8 extra stops (81 photos). The record then turned only 355.9°, less than one full turn, so the later scans took 20 extra stops (93 photos). The clean case A merge still covers every angle of the record, because the part of each photo that the merge uses spans more than the missing 4°.
+
+\begin{table}[h]
+  \centering
+  \caption{The four scans. The real turn was measured from the photos (Section~\ref{sec:exp-merge}).}
+  \label{tab:exp-scans}
+  \begin{tabular}{@{}llrrr@{}}
+    \toprule
+    Scan & Record & Photos & Motor turn & Real turn \\
+    \midrule
+    Case A & clean & 81 & 400° & 355.9° \\
+    Case A & scratched & 93 & 460° & 452.2° \\
+    Case B & clean & 93 & 460° & 421.0° \\
+    Case B & scratched & 93 & 460° & 435.4° \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection*{Scratching the record}
+
+After the two clean scans, the record was taken off the turntable, scratched as in Figure~\ref{fig:scratch-map}, and put back. Both cases were then scanned again with the same settings. The record went back onto the platter at a different angle, which the comparison corrects (Section~\ref{sec:exp-align}).
+
+\section{From photos to one picture of the record}
+\label{sec:exp-merge}
+
+Each photo shows the record at a different angle, so the photos of one scan have to be turned back and merged. The motor's angles cannot be used for this, because its steps were 3.7° to 5.8° instead of 5° (Section~\ref{sec:exp-scans}). But even with the real angle of every photo, measured from the photos as described below, simply turning each photo and stacking them did not work: every dust grain showed five to eight times. The camera does not look exactly straight down, and the wide-angle lens bends the picture near its edges, so a point does not land in the same place after the turn.
+
+\subsection*{Calibration from the photos}
+
+Instead, the geometry of each scan was found from the photos themselves. Distinct points were detected in every photo with the SIFT feature detector \cite{lowe2004} and matched between nearby photos and between photos one turn apart, keeping only the matches that pass Lowe's ratio test. Wrong matches were then removed with RANSAC, which keeps only the matches that agree with one common transformation between the two photos. One model was fitted to all remaining matches at once with robust non-linear least squares, in the manner of bundle adjustment: a radial lens distortion with two coefficients, the position of the record in front of the camera, a small wobble of the record per photo, and the real angle of every photo. The model places a matched point on average 0.5--0.7~pixels from where it was found.
+
+The numbered cap made this possible. From 9~cm the grooves gave almost no features: in case A, 96\% of the matches lay on the cap and the label. The numbers also showed that our first merges were mirror images, because they read backwards. Finally, the cap is what aligns a clean and a scratched scan (Section~\ref{sec:exp-align}).
+
+\subsection*{The merge}
+
+With the geometry known, every photo was projected onto one grid of radius and angle, at 35~µm per pixel along the radius. Every point of the record was seen in many photos, but only one part of each photo was used, so that the light on every point is the same:
+
+\begin{itemize}
+  \item \textbf{Case B:} the part of the camera's view where the grooves are lit best (a sector around the direction of the lamp).
+  \item \textbf{Case A:} a band 2--12~mm beside the reflection stripe, where a scratch catches the light (Figure~\ref{fig:case-a}). The stripe itself is left out. Each photo was divided by its local mean brightness before merging, and at every point the brightest photo was left out.
+\end{itemize}
+
+\noindent Pure white (clipped) pixels were not used in either case, as they carry no detail. Figure~\ref{fig:exp-merges} shows the merges of both cases, before and after scratching.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.42\linewidth]{figures/exp-merge-a-clean.jpg}\hspace{2mm}%
+  \includegraphics[width=0.42\linewidth]{figures/exp-merge-a-scratched.jpg}\\[2mm]
+  \includegraphics[width=0.42\linewidth]{figures/exp-merge-b-clean.jpg}\hspace{2mm}%
+  \includegraphics[width=0.42\linewidth]{figures/exp-merge-b-scratched.jpg}
+  \caption{The record merged from all photos of one scan. Top: case A, divided by the local mean brightness. The faint radial lines are seams of the merge, not marks on the record. Bottom: case B. Left: clean. Right: scratched, turned onto the clean record (Section~\ref{sec:exp-align}).}
+  \label{fig:exp-merges}
+\end{figure}
+
+The case A merge has one defect. Each photo contributes a band that starts at the edge of the bright stripe, where the brightness changes most steeply, and each band leaves a faint radial line at its own angle. These seams were made weaker by starting the band 2~mm from the stripe and by leaving out the brightest photo at every point, but they were not removed. Case B has no such seams.
+
+\section{Aligning the clean and the scratched record}
+\label{sec:exp-align}
+
+The record was put back at a different angle, so the scratched merge had to be turned onto the clean one. The turn was found by matching the cap, which looks the same in both scans.
+
+The two merges also differ in scale by up to 15\%, because each merge takes its millimetre scale from its own estimate of the record's edge. As the same camera took both scans, the scratched merge was scaled onto the clean one through the two calibrations. After this, a scratch has the same position in both merges.
+
+\section{Scratch detection}
+\label{sec:exp-detect}
+
+The scratches were found with a line detector that we wrote earlier for single photos of records. Its steps are:
+
+\begin{enumerate}
+  \item The record is unrolled into rows of constant radius (polar unwrapping), so the grooves become straight horizontal lines. A Gaussian filter along the rows estimates everything that follows the grooves or changes slowly along them, and this is subtracted. The grooves, the gaps between the tracks and the lamp's reflection all run this way and are much stronger than a scratch, so they would otherwise be found as lines. A scratch that runs along the grooves is removed with them.
+  \item The contrast is evened out locally, and small round spots (dust) are found with a white top-hat filter and removed.
+  \item In the normal top view, an oriented line filter compares every pixel with lines of 24 orientations, two lengths and two widths: a scratch is a line that is brighter (or darker) than the record on both sides. A step from bright to dark is not a line and scores low. Orientations within 15° of the groove direction are not used.
+  \item The score is cut with hysteresis thresholding, as in the Canny edge detector \cite{canny1986}: pixels with a high score are kept, together with their neighbours with a lower score. Neighbouring pixels are joined into marks (connected components), and the length and direction of each mark come from a principal component analysis of its pixels. Marks shorter than a minimum length are dropped.
+\end{enumerate}
+
+\noindent The detector looks for both bright lines (case A) and dark lines (case B), so one setting serves both cases. The two thresholds are relative to each picture's own scores, so a noisier picture does not get more detections only because it is noisier.
+
+All four merges were run with the same settings. The only setting changed from the detector's earlier use is the scale of the picture it looks at. The detector looks for lines one to two pixels wide. At its earlier scale (a record radius of 1300 pixels) most new scratches in case B were missed: in grazing light they appear as wide, faint shadows, three to four pixels wide, and the coarse texture of the record gave line responses as strong as theirs. At a radius of 450 pixels (0.19~mm per pixel) the same scratches were found along their whole length, and the texture was averaged out. 450 pixels was therefore used for both cases.
+
+One scratch often gave several detections: side by side, because both edges of a scratch catch the light in case A, or end to end, where the threshold cut a scratch at a fainter place. Detections less than 1~mm apart, whose directions differ by less than 10°, were therefore counted as one scratch.
+
+The detector's own settings were set earlier on single photos and not changed. Only the scale of 450 pixels and the joining of detections were chosen while looking at the merges of this experiment, so these two choices were not tested on a separate record.
+
+\section{Counting new scratches}
+\label{sec:exp-new}
+
+A detection in the scratched merge counts as \emph{new} if no detection of the clean merge lies within 0.5~mm of it, and as \emph{old} otherwise. The other way round, a detection of the clean merge with nothing near it in the scratched merge is \emph{gone}. Scratching cannot remove anything from a record, so the number gone shows how many detections come and go by chance, from moved dust or faint lines found in one scan only.

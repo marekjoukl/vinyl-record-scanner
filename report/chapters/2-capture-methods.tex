@@ -1,0 +1,86 @@
+\chapter{Capture Methods Compared}
+\label{ch:capture-methods}
+
+This chapter compares ways of capturing the true condition of a used vinyl record. Each of them describes what it measures, and what are the limits and advantages. In the end we choose one and provide arguments for it.
+
+\section{What has to be captured}
+\label{sec:what-to-capture}
+
+To describe what determines the condition of a vinyl record, this project will use the Goldmine Standard used by Discogs\discogsguide{}. Discogs is a large music database and online marketplace, and therefore provides valuable insights into the process of grading. The article often categorizes based depth of each scratch between \uv{slight scuffs or very light scratches} without noticeable effect on the audio and \uv{deep enough to feel with a fingernail} that affect the actual sound. Two theses focusing on record manufacturing and capturing conditions describe similar method: a scratch is seen as a line that crosses one or more grooves, but is only audible when it reaches the bottom or the walls of the groove, and otherwise is purely optical \cite{moldan2019, demjan2016}.
+
+The surface itself is difficult to work with. A record is pressed from PVC colored deep black with carbon black and its grooves are about 40µm wide \cite{demjan2016}. The method therefore has to capture defects on black, glossy surface that reflects light, and ideally tell a light scuff from a deep scratch.
+
+\section{Methods that measure the groove or the sound}
+\label{sec:groove-sound}
+
+\subsection*{Groove metrology}
+
+The first approach that is possible is to measure the groove directly. Fadeyev and Haber use a measuring microscope to inspect the groove with one pixel covering about 1 µm of the record, and then reconstruct the recorded sound from the shape. This method has a potential to be precise, but has a major downside. It is very slow. With their tools it took about 50 minutes to scan one second of sound, although the authors argue that a dedicated machine is expected to be much faster \cite{fadeyev2003}.
+
+\subsection*{Playback analysis}
+
+The quality of a record can be also found in the sound. An audio from used record can be aligned with the master and subtracted. The remaining parts reveal the defects. This methods is particularly challenging due to the alignment of the two tracks and the need for perfect master release to compare against \cite{moldan2019}. 
+
+\section{A camera and a light}
+\label{sec:camera-light}
+
+\subsection*{Bright and dark field}
+
+When using a camera and light on a glossy material, the question that arise first is how to angle the light so it highlights the structure, but does not interrupt the image with reflection. Two types exist based on the angle of the light -- a bright and dark field. In bright-field lighting the light shines at a relatively small angle to the camera axis, so the reflection bounces back to the camera. In dark-field, on the other hand, the angle is much larger, almost grazing. A flawless surface remains dark, while the defects scatter the light towards the camera as bright spots \cite{singaperumal2011, oh2026}.
+
+Even though bright-field provides more direct light, on reflective surfaces it suffers from specular reflections \cite{chauhan2014}. A study that aimed to detect defects on chrome-coated rings reported that these bright streaks made the processing algorithm more complex as they were often taken as defects. Compared against dark-field images, the same study found a that convolution based algorithm had a better accuracy (83\% to 96\%) and faster computing (0.155s to 0.032s) when using the the dark-field images \cite{singaperumal2011}.
+
+A second study compared the six lighting conditions under the same detection algorithm on a machine with reflective metal surfaces. Dark-field light with a polariser on the lens gave the best detection ratio, though the polariser lets less light so the image becomes darker \cite{chauhan2014}.
+
+Dark-field lighting comes with few limitations as well. The light that bounces off the defects to the camera is weak, so some defects can stay hidden, and the texture of the surface itself is lost \cite{singaperumal2011}. If the material that is being captured scatters the light as well, the background does not remain dark and makes the detection less effective (e.g. silver grains of photographic films) \cite{trumpy2013}. Dark-field lighting is reported to perform well on flat, glossy, mirror-like surfaces \cite{zhang2022}, which exactly fits a vinyl record.
+
+\subsection*{Light source and direction}
+
+Not only the angle, but also the size of the light source has an impact on the final image. A sharp, point-like source which covers only a small angle, produces sharp edges, while a diffuse source with a large solid angle reduces glare on specular surfaces but also blurs edges \cite{chauhan2014}.
+
+To find out a specific direction and number of directions, 32 images of one film were taken with the light positioned across a hemisphere, and subsets of 1,2, 4, 8, 16, 32 images were investigated and compared against real flaws labeled by an operator. The results showed that the more images we take the better the result is, proven by increase from 48.3\% with one image to 88.3\% with 32 images. The author of the experiment also points out that more images mean the processing is more costly, so the number has to be limited \cite{trumpy2013}. 
+
+
+\section{Earlier work on imaging records}
+\label{sec:prior-records}
+
+Jakub Demjan's 2016 work is perhaps the closest to what we're trying to achieve today. In the paper, Demjan tried to detect defects on newly pressed vinyl records using a camera. The camera could not resolve the groove, so the thesis did not examine groove defects. Instead, it detected dust grains, which look like white-dot defects, by matching them to a white-dot template. His finding is that no defects are visible unless the light source and camera are placed in a specific position. Additionally, direct LED light reflections produced bright spots that needed to be dealt with. Furthermore, the thesis describes the current process of record inspection, where a person holds and tilts the record to look for the specific angle of light where defects are visible. \cite{demjan2016}. None of the cited work detects scratches on used records from photographs.
+
+\section{Comparison and choice}
+\label{sec:choice}
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Capture methods cited in this chapter.}
+\label{tab:methods}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{26mm}>{\raggedright\arraybackslash}p{23mm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl@{}}
+\toprule
+Method & Measures & Reported strength & Reported limit & Source \\
+\midrule
+Bright-field photo & Reflected light & High contrast & Reflections look
+  like defects & \cite{chauhan2014,singaperumal2011} \\
+Dark-field photo & Light scattered by defects & 96\% accuracy against
+  83\% for bright field, with a simpler algorithm & Weak signal, fails if
+  the background scatters light & \cite{singaperumal2011,trumpy2013} \\
+Dark-field photo, several directions & Scattered light for each light
+  direction & Finds 88\% of flaws with 32 images, 48\% with one & More
+  false detections, more capture and processing time & \cite{trumpy2013} \\
+Photometric stereo & Surface orientation & Shows defects with height,
+  four images in 0.5~s & Lights must be calibrated, misses flat defects
+  such as stains & \cite{hable2023,oh2026} \\
+Deflectometry & Surface slope & Finds defects down to 0.18~mm on a
+  curved, mirror-like part & Needs a pattern screen and a reference
+  surface & \cite{zhang2022} \\
+Groove metrology & Groove shape & Micrometre detail, resolves scratches &
+  50~minutes of scanning per second of sound & \cite{fadeyev2003} \\
+Playback analysis & Sound & Classifies simulated defects by type & Each
+  record must be played in full, inconclusive on real defects &
+  \cite{moldan2019} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Based on the literature, we decided on a camera with light from several directions, with the angle tested in Chapter~\ref{ch:capture-environment}. A vinyl record is flat and glossy. Dark-field lighting works well on flat surfaces, and on reflective parts it also made detection simpler and more accurate than bright-field lighting. Scratches can run in any direction, and a scratch that is parallel to the light can be missed, so the light must come from several directions \cite{zhang2022,singaperumal2011,trumpy2013}. The pilot tests in Chapter~\ref{ch:capture-environment} later changed this starting point: plain dark-field light did not work on a record, and the directions come from turning the record under one lamp.
+
+The other methods were not chosen for two reasons. Groove metrology and playback analysis are slow: the microscope scan took about 50 minutes for one second of sound, and playback analysis takes as long as playing the record. Photometric stereo and deflectometry could separate light scratches from deep ones (Section~\ref{sec:what-to-capture}), but they require extra calibration. However, photometric stereo only needs images under at least three different light directions from a fixed camera, so it could be added in later work \cite{fadeyev2003,hable2023,oh2026}.

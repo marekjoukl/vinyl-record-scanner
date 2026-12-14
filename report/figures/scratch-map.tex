@@ -1,0 +1,54 @@
+% The test record after scratching, seen from above (schematic). Made by hand
+% with a screwdriver on 7 Dec 2026. Copied from Marek's sketch (IMG_3619): the
+% drawn rim is taken as the record's edge, and every stroke is placed where it
+% is on the sketch (Q4 point by point). Q1 and Q2: four scratches each, from
+% the strongest (thick) to the lightest (dotted). Q3: six scratches of the same
+% depth, turned in 18 degree steps from parallel to the light (pointing at the
+% centre) to perpendicular (along the groove). The numbers are the cap's marks.
+% Needs \usepackage{tikz}.
+\begin{tikzpicture}[x=1cm,y=1cm, s/.style={white, line cap=round}, lab/.style={font=\footnotesize,align=center}]
+  \fill[black!85] (0,0) circle (3.0);
+  \fill[green!55!black] (0,0) circle (1.0);
+  \fill[white] (0,0) circle (0.08);
+  \draw[gray!60, dashed] (-3.3,0) -- (3.3,0) (0,-3.3) -- (0,3.3);
+  \foreach \a/\n in {90/1, 180/7, 270/13, 0/19} \node[font=\scriptsize\bfseries,black] at (\a:0.72) {\n};
+  % Q1: across the grooves (radial), strongest to lightest
+  \draw[s, line width=1.6pt] (0.002,1.440) -- (0.003,2.821);
+  \draw[s, line width=1.1pt] (-0.336,1.424) -- (-0.635,2.692);
+  \draw[s, line width=0.8pt, dash pattern=on 3pt off 2pt] (-0.614,1.186) -- (-1.234,2.383);
+  \draw[s, line width=0.7pt, dash pattern=on 0.8pt off 2.2pt] (-0.904,0.731) -- (-2.042,1.652);
+  % Q2: along the grooves, near the rim, strongest to lightest
+  \draw[s, line width=1.6pt] (82.0:2.567) arc (82.0:69.6:2.567);
+  \draw[s, line width=1.1pt] (59.5:2.567) arc (59.5:47.7:2.567);
+  \draw[s, line width=0.8pt, dash pattern=on 3pt off 2pt] (36.4:2.567) arc (36.4:23.8:2.567);
+  \draw[s, line width=0.7pt, dash pattern=on 0.8pt off 2.2pt] (15.0:2.567) arc (15.0:8.0:2.567);
+  % Q2: along the grooves, near the label, strongest to lightest
+  \draw[s, line width=1.6pt] (82.0:1.272) arc (82.0:68.9:1.272);
+  \draw[s, line width=1.1pt] (57.9:1.272) arc (57.9:43.7:1.272);
+  \draw[s, line width=0.8pt, dash pattern=on 3pt off 2pt] (34.4:1.272) arc (34.4:22.7:1.272);
+  \draw[s, line width=0.7pt, dash pattern=on 0.8pt off 2.2pt] (16.3:1.272) arc (16.3:8.0:1.272);
+  % Q3: same depth; from parallel to the light (pointing at the centre) to perpendicular (along the groove), 18 degree steps
+  \draw[s, line width=0.9pt] (-1.743,-0.307) -- (-2.492,-0.439);
+  \draw[s, line width=0.9pt] (-1.698,-0.573) -- (-2.277,-1.066);
+  \draw[s, line width=0.9pt] (-1.641,-0.868) -- (-1.890,-1.586);
+  \draw[s, line width=0.9pt] (-1.535,-1.205) -- (-1.387,-1.950);
+  \draw[s, line width=0.9pt] (-1.340,-1.570) -- (-0.836,-2.139);
+  \draw[s, line width=0.9pt] (-1.026,-1.927) -- (-0.303,-2.162);
+  % Q4: random shapes, copied from the sketch
+  \draw[s, line width=0.9pt] plot[smooth, tension=0.6] coordinates {(1.464,-0.699) (1.667,-0.915) (1.825,-1.007) (1.938,-0.996) (1.925,-0.834) (1.870,-0.726) (1.938,-0.671) (2.051,-0.726) (2.232,-0.996) (2.494,-1.484)};
+  \draw[s, line width=0.9pt] plot[smooth, tension=0.6] coordinates {(1.328,-1.132) (1.319,-1.321) (1.396,-1.592) (1.599,-1.755) (1.870,-1.906) (2.015,-1.928) (2.029,-1.874)};
+  \draw[s, line width=0.9pt] plot[smooth, tension=0.6] coordinates {(1.202,-1.440) (1.175,-1.538) (1.215,-1.619) (1.328,-1.690)};
+  \draw[s, line width=0.9pt] plot[smooth, tension=0.6] coordinates {(1.735,-2.096) (1.712,-2.242) (1.758,-2.458)};
+  \draw[s, line width=0.9pt] (0.786,-1.538) -- (0.953,-1.625);
+  \draw[s, line width=0.9pt] (0.402,-1.798) -- (0.547,-2.036);
+  \draw[s, line width=0.9pt] (0.208,-1.440) -- (0.312,-1.581);
+  \draw[s, line width=0.9pt] (0.696,-2.388) -- (0.750,-2.486);
+  \draw[s, line width=0.9pt] (0.922,-2.702) -- (1.012,-2.767);
+  \draw[white, line width=0.6pt] (2.209,-2.036) circle (0.05);
+
+  % labels
+  \node[lab,anchor=south east] at (135:3.15) {Q1\\across the grooves,\\strong to light};
+  \node[lab,anchor=south west] at (45:3.15) {Q2\\along the grooves,\\near rim and label,\\strong to light};
+  \node[lab,anchor=north east] at (225:3.15) {Q3\\same depth, from parallel\\to perpendicular};
+  \node[lab,anchor=north west] at (315:3.15) {Q4\\random shapes};
+\end{tikzpicture}

@@ -1,0 +1,42 @@
+% Side view of the capture environment, to scale (1 cm in the drawing = 5 cm).
+% Box: moving box 55.6 x 37 x 34 cm (L x W x H), seen from its long side.
+% Heights from rig/turntable.py and rig/holder.py; camera 9 cm above the record
+% (scale of the scans of 7 Dec 2026). The LED bar positions were not measured.
+% Needs \usepackage{tikz} and \usetikzlibrary{arrows.meta}.
+\begin{tikzpicture}[x=1cm,y=1cm,
+    dim/.style={gray,{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}},
+    lab/.style={font=\footnotesize,align=center},
+    ray/.style={orange,thick,-{Stealth[length=2mm]}}]
+  % box (55.6 x 34 cm)
+  \draw[thick] (0,0) rectangle (11.12,6.8);
+  \node[lab,anchor=north west] at (0.1,6.75) {cardboard box, black inside};
+  % holder base and column (column 11 cm from the pin, 21 cm high incl. base)
+  \fill[gray!40] (3.0,0) rectangle (6.1,0.12);
+  \fill[gray!50] (5.9,0.12) rectangle (6.5,4.02);          % column
+  \fill[gray!50] (4.47,4.02) rectangle (6.5,4.26);         % arm, ends 28 mm past the lens
+  % stand with motor, platter, record
+  \fill[gray!55] (3.6,0.12) rectangle (4.4,1.7);
+  \fill[gray!80!black] (3.0,1.72) rectangle (6.0-0.24,1.84);   % platter, 17.6 cm
+  \fill[black] (3.31,1.84) rectangle (5.43,1.87);            % record seen edge-on
+  \fill[green!60!black] (3.98-0.4+0.4,1.87) rectangle (4.79,1.91); % cap
+  % camera 9 cm above the record, 32.5 mm from the pin
+  \fill[gray!70] (4.80,4.02) rectangle (5.26,3.92);
+  \fill[black] (4.94,3.92) rectangle (5.12,3.67);
+  \node[lab,right] at (6.6,4.15) {camera on the arm};
+  \draw[dim] (5.03,1.9) -- (5.03,3.65);
+  \node[lab,right] at (5.08,2.8) {9 cm};
+  % pin axis
+  \draw[gray,dashed] (4.38,0.12) -- (4.38,3.6);
+  % LED bar, case A: above the record, to the side
+  \fill[orange!80] (1.2,4.9) rectangle (2.4,5.05);
+  \node[lab,above] at (1.8,5.05) {LED bar, case A\\(above, to the side)};
+  \draw[ray] (2.3,4.85) -- (3.6,1.95);
+  % LED bar, case B: low, at the side
+  \fill[orange!80] (0.9,1.95) rectangle (1.05,2.6);
+  \node[lab,above] at (1.0,2.65) {LED bar,\\case B (low)};
+  \draw[ray] (1.1,2.2) -- (3.3,1.92);
+  % sizes of the box
+  \draw[dim] (0,-0.35) -- (11.12,-0.35); \node[lab,below] at (5.56,-0.38) {55.6 cm};
+  \draw[dim] (11.45,0) -- (11.45,6.8); \node[lab,right] at (11.5,3.4) {34 cm};
+  \draw[dim] (3.31,1.45) -- (5.43,1.45); \node[lab,left] at (3.25,1.45) {record Ø17.5 cm};
+\end{tikzpicture}

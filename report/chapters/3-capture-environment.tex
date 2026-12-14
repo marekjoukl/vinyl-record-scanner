@@ -1,0 +1,132 @@
+\chapter{Capture Environment}
+\label{ch:capture-environment}
+
+The main focus of this chapter is to describe the environment used to capture the records: the pilot tests that shaped it, the rig that was built, the records used and the capture procedure. The aim is a setup that allows other research to rebuild and that gives the same photos of the same record every time.
+
+\section{Requirements}
+\label{sec:env-requirements}
+
+\begin{itemize}
+  \item \textbf{Repeatable} -- The camera, the light and the record must be in the same place for every capture, and every camera setting must be fixed. We achieved that using 3D printed rig with precise dimensions. For this project, a setup allowing to capture only 7" record (about 42\% smaller compared to regular 12" LP) was built to speed up the testing while having the same results.
+  \item \textbf{Controlled light} -- No room light may reach the record, because the glossy surface reflects everything above it \cite{demjan2016}.
+  \item \textbf{Several light directions} -- A flaw that is invisible under one light direction can be visible under another \cite{trumpy2013}.
+  \item \textbf{Simple and cheap} -- Built from a cardboard box, a Raspberry Pi, 3D-printed parts and lamps that were available.
+\end{itemize}
+
+\section{Pilot tests}
+\label{sec:env-pilot}
+
+Before building the rig, many images of records were photographed by hand and in a light box under several lamps in order to observe how the reflections actually work on the black glossy surface. The aim was to find a way to light the whole record at once.
+
+One record with known scratches was used, and a camera was fixed above the center of the record. What changed were the angles and types of light. The specifics are displayed in the table~\ref{tab:pilot-lights} below:
+
+\begin{table}[h]
+  \centering
+  \caption{Lights tested in the pilot test.}
+  \label{tab:pilot-lights}
+  \begin{tabularx}{\linewidth}{@{}lX@{}}
+    \toprule
+    Changed    & Tested \\
+    \midrule
+    Lamp       & LED bar (480~lm), Industrial LED (1000 lm), round table lamp (tungsten bulb)
+                  \\
+    Light type & diffuse, directional (LED bar) \\
+    Angle      & from above near the camera, from the side, low around the
+                 record (dark field \cite{singaperumal2011}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+No setup showed the scratches on the whole record at once. Diffuse light made the whole record glow, and the scratches disappeared in the glow. Dark field did not work either: the record surface itself scattered the light, so the background did not stay dark and the scratches were lost. Point and directional light showed scratches only in one part of the record, near the lamp’s reflection. This matches the limit reported for silver-based film, where the material scatters light and the background does not stay dark \cite{trumpy2013}.
+
+Even though no setup revealed the true condition of the whole record surface on a photo, a very important observation was made. Scratches become visible in two very specific scenarios.
+
+In the first case (case A, Figure~\ref{fig:case-a}), the scratch is lit by direct light. The lamp shows on the record as a bright reflection, and a scratch close to this reflection catches the light and shows as a thin white line on the black record. The scratch is visible only near the reflection. A little further away it no longer catches the light, and it disappears into the dark record. This is the same principle that deflectometry uses, where a defect is found from how it changes the reflection of a known pattern. It is also how records are checked by hand: the inspector tilts the record until the light catches the defect \cite{zhang2022,demjan2016}. The limitation here is the reflection itself, which mirrors the light source and in order to have stable image, it would be necessary to filter it out.
+
+\begin{figure}[h]
+  \centering
+  \input{figures/case-a}
+  \caption{Case A: a scratch near the lamp's reflection sends light into the camera and shows as a white line. Further away, the light misses the camera.}
+  \label{fig:case-a}
+\end{figure}
+
+In the second case (case B, Figure~\ref{fig:case-b}), the scratch is in a shadow. The lamp is low, almost at the height of the record, and shines across it from the side. The record surface around the scratch is lit and looks bright, but the scratch itself stays in shadow and shows as a dark line. Compared with case A, the area where scratches show is much larger, and the contrast between the scratch and the record is higher.
+
+\begin{figure}[h]
+  \centering
+  \input{figures/case-b}
+  \caption{Case B: grazing light lights the record surface. The mirror reflection goes away from the camera, but the surface scatters some light up into the camera, so the record looks bright. The scratch stays in a shadow and shows as a dark line.}
+  \label{fig:case-b}
+\end{figure}
+
+In both cases a scratch shows only when it runs roughly across the direction of the light. A scratch that runs along the light stays invisible. One photo with one lamp therefore never shows all the scratches, and the record has to be seen with light from several directions.
+
+This leaves one main limitation: in both cases the scratches show only in one part of the record at a time. In case A this part is the reflection in shape of the light (e.g. led strip for LED bar, ring for a regular light bulb.). In case B it is the part of the record where the light falls across the scratches. One photo therefore shows only part of the record, and only the scratches that run in one direction (Figure~\ref{fig:scratch-direction}). To see the whole record, every part of it must be lit, and from several directions. There are three ways to do this.
+
+\begin{figure}[h]
+  \centering
+  \input{figures/scratch-direction}
+  \caption{A scratch that runs across the direction of the light shows, and a scratch that runs along it is hard to see.}
+  \label{fig:scratch-direction}
+\end{figure}
+
+The first way is to place several lamps around the record and switch them on one at a time, with one photo for each lamp. This was done for scratches on photographic film, where the shine and the shadow of a scratch move in the image when the light direction changes. More light directions found more flaws, but also gave more false detections. With photos from several known light directions, it is also possible to compute the shape of the surface (photometric stereo), which has been used to find defects on circuit boards and to measure small surfaces at close range \cite{trumpy2013,hable2023,oh2026}. These setups need many lamps, switched and positioned with care.
+
+The second way is to move the light across the record and take a photo at each position. For case A, a screen that shows moving stripes above the record does this without moving parts, as in deflectometry \cite{zhang2022}. It needs a screen above the record, which also blocks the camera's view unless the camera looks through it or past it.
+
+The third way is to keep the lamp and the camera fixed and turn the record. The photos are then turned back and merged into one picture. This needs only one lamp and one motor, and it is the way chosen for this project.
+
+For case A, the reflection itself must also be removed from the photo. A polarizing filter in front of the camera lens blocks light that is reflected like in a mirror, but less light reaches the camera and the image becomes darker \cite{chauhan2014}.
+
+\section{The environment}
+
+The conducted pilot tests revealed how the scratches become visible and described two cases of light settings. These findings set the requirements for building the capture rig. The camera and the light must stay fixed in one position while the record turn in small, known steps. The setup consists of 4 main parts: turntable, camera holder, electronics, and lighting. This section describes how the rig was built and provides description of technical drawings in Figure~\ref{fig:rig-drawing}.
+
+In order to achieve the optimal light reflection, a simple cardboard moving box of about 55.6 × 37 × 34 cm (length × width × height) was used to block the outside light, lined with black black cloth. The decision to use black background instead of, for instance, white or reflective one, was made based on our own observations and previous research that argued that black background helps to absorb indirect light and raises the contrast between the surface and the scratch \cite{singaperumal2011}.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width=0.8\linewidth]{figures/rig-drawing.pdf}
+  \caption{Technical drawing of the rig, made from its CAD files: section A--A through the turntable axis and the camera column, top view, and parts list. All sizes in mm.}
+  \label{fig:rig-drawing}
+\end{figure}
+
+\textbf{The turntable} consists of 3D printed (PLA filament) components that were designed in order to adjust the height and position of the camera. A 176 mm platter sits directly on the shaft of a NEMA17 stepper motor, which stands in a printed stand. The record lies on the platter with
+its center hole on a 7.3 mm pin. A printed cap goes into the record’s center hole and covers the label. The cap holds the record in the middle of the platter, and its top carries 24 numbered marks, one every 15°. Because the cap turns with the record, the marks show in every photo
+how far the record has turned.
+
+\textbf{The camera holder} is a column of printed blocks next to the turntable, with an arm on top. The blocks allow to adjust the height by adding or removing blocks of various sizes (100, 60, 40, 20, 10 and 5 mm). The arm holds the camera lens down, about half way between the center pin and the rim: 32.5 mm from the turntable axis. The camera has a dedicated housing that attaches to the arm and ensures the camera is horizontal.
+
+\textbf{The electronics} part of the setup consists of Raspberry Pi 5, stepper motor NEMA 17, Raspberry Pi Camera Module 3 Wide, and a simple breadboard with jumper wires. The motor is driven by an A4988 driver in 1/16 steps, which gives 3200 steps for one turn of the record. The Pi
+is controlled from a laptop over the network, and the photos are merged on the laptop. All automatic functions of the camera are switched off, so that every photo of a scan is taken with the same settings. The camera takes photos of 4608 × 2592 pixels.
+
+\textbf{The light} used for the experiment is an LED bar of 4 W and 480 lm. For case A the bar is set above the record to provide direct light directed to the scratches near the reflection itself. In case B the light is positioned low, at the side of the record, and its light grazes the surface. The Figure~\ref{fig:rig-side} shows the overall setup from a side view.
+
+\begin{figure}[h]
+  \centering
+  \input{figures/rig-side}
+  \caption{Side view of the box with the rig. The LED bar is above the record and to the side in case A, and low at the side in case B.}
+  \label{fig:rig-side}
+\end{figure}
+
+\section{Scratched sample record}
+
+One 7-inch single was used as a test sample for the experiment. Its music and condition did not matter, only that it had no scratches when the test started. The test compares the same record before and after scratching, with both lighting cases and with the same settings. The experiment and the algorithm used to find which case reveals the scratches better are described in Chapter~\ref{ch:algorithm}.
+
+To give useful insights, the record was scratched in several ways, as shown in Figure~\ref{fig:scratch-map}. The record was divided into four quarters, and each quarter served a different purpose. All scratches were made by hand with a screwdriver. The thickness of the scratch demonstrates its depth. The numbers 1, 7, 13, 19 are marks on the cap used to identify where the scratches on the record are.
+
+\begin{itemize}
+  \item[Q1:] four scratches across the grooves, from the strongest to the lightest, to see how light a scratch can be and still show;
+  \item[Q2:] four scratches along the grooves, from the strongest to the lightest, made twice: once near the rim and once near the label, to see if the distance from the centre makes a difference;
+  \item[Q3:] six scratches of the same depth at different angles, from parallel to the light to perpendicular to it, to see how the direction of a scratch changes what each case shows;
+  \item[Q4:] random shapes, like the marks a record gets in normal use.
+\end{itemize}
+
+\begin{figure}[h]
+  \centering
+  \input{figures/scratch-map}
+  \caption{The four quarters of scratches made on the test record.}
+  \label{fig:scratch-map}
+\end{figure}
+
+Because the scratches were made by hand, their depth and width are not exactly known or repeatable. "Strongest" and "lightest" only describe the order within one quarter. A better test would make the scratches with a machine, for example a stylus pressed with a known weight, and would use more than one record.

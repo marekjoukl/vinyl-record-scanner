@@ -102,4 +102,8 @@ the fit of the merge (`scan_summary.json`), the first raw photo, the merge (`mer
 
 The raw photos (about 0.5 GB) are not in this repository.
 
+The counts in the report come from the run recorded in `scans/`. A second run of the whole pipeline on another
+machine (OpenCV 4.14, NumPy 2.5, SciPy 1.18, scikit-image 0.26) found every detection that lies on a scratch
+again; the number of other detections differed by one or two per case.
+
 Parts of the code were written with the help of an AI coding assistant (Claude Code); the report describes how.
